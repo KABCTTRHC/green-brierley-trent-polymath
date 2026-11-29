@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these witnesses, bounds, or zero-float Rust tools, please cite this release."
+title: "green-brierley-trent-polymath: Four Improved Lower Bounds for Zarankiewicz Numbers z(m, n; 3, 3) via Deterministic Zero-Float Integer Search"
+type: software
+authors:
+  - family-names: "Brierley"
+    given-names: "Kurtis"
+    affiliation: "Brierley Sovereign Group (Nottingham, UK)"
+date-released: 2026-11-29
+version: "1.0.0"
+license: "Apache-2.0"
+keywords:
+  - zarankiewicz-problem
+  - extremal-graph-theory
+  - combinatorics
+  - K33-free-matrices
+  - simulated-annealing
+  - deterministic-fixed-point
+  - rust
