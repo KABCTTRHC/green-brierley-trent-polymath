@@ -1,0 +1,19 @@
+[package]
+name = "green_brierley_trent_polymath"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Deterministic zero-float Rust solvers and verified combinatorial witnesses from Nottingham."
+
+[[bin]]
+name = "zarankiewicz_hunter"
+path = "src/bin/zarankiewicz_hunter.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
