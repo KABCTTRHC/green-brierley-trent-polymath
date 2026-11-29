@@ -6,7 +6,7 @@ Applied mathematics, deterministic integer search, and verifiable engineering fr
 
 ## Verified New Lower Bounds on Zarankiewicz Numbers $z(m, n; 3, 3)$
 
-Using a deterministic, **zero-float (`u64` bitmask, integer Q16.16/Q60)** simulated annealing and greedy max-clash repair engine written in Rust (`zarankiewicz_hunter`), we construct four $K_{3,3}$-free binary matrices that improve the best previously published lower bounds for the Zarankiewicz problem $z(m, n; 3, 3)$ (the maximum number of $1$s in an $m 	imes n$ binary matrix containing no $3 	imes 3$ all-$1$ submatrix; OEIS [A001198](https://oeis.org/A001198) family).
+Using a deterministic, **zero-float (`u64` bitmask, integer Q16.16/Q60)** simulated annealing and greedy max-clash repair engine written in Rust (`zarankiewicz_hunter`), we construct four $K_{3,3}$-free binary matrices that improve the best previously published lower bounds for the Zarankiewicz problem $z(m, n; 3, 3)$ (the maximum number of $1$s in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$ submatrix; OEIS [A001198](https://oeis.org/A001198) family).
 
 All runs were executed from an empty zero matrix on an 8-thread consumer workstation in under 4 minutes per target, with zero floating-point operations anywhere in the search binary.
 
