@@ -12,8 +12,34 @@ path = "src/bin/zarankiewicz_hunter.rs"
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 rayon = "1"
+serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.11.3"
+hex = "0.4"
 
 [profile.release]
 opt-level = 3
 lto = "thin"
+
+[[bin]]
+name = "qlp_frontier"
+path = "src/bin/qlp_frontier.rs"
+
+[[bin]]
+name = "verify_qlp_frontier"
+path = "src/bin/verify_qlp_frontier.rs"
+
+[[bin]]
+name = "qlp_frontier_v2"
+path = "src/bin/qlp_frontier_v2.rs"
+
+[[bin]]
+name = "schur6_frontier"
+path = "src/bin/schur6_frontier.rs"
+
+[profile.audit-release]
+inherits = "release"
+codegen-units = 1
+overflow-checks = true
+strip = false
+panic = "unwind"

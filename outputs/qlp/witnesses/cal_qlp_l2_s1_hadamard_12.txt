@@ -1,0 +1,16 @@
+# Verified QLP(ell=2) -> Real Hadamard Matrix Order 12
+# record_id=cal_qlp_l2_s1 seed=1 record_sha256=4f61e9ad1b42a0a30424565e76a792762dc0e6b0978d16074aece439f63fbd11
+# quaternary_pair=ij;i1
+# binary_rows=+-;-+;++;-+
+-+-++++-++++
++-+-++-+++++
+--+-+-+--++-
+---++--++-+-
+++++--+++++-
+++--+---++--
+-+-----+-+++
++-----+-+-++
+-++--+--+-+-
++--+-+---++-
+-----+++++--
+++--++++--+-

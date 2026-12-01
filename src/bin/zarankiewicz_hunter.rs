@@ -1,10 +1,10 @@
 //! `zarankiewicz_hunter`: Zero-float u64-bitset hunter for open Zarankiewicz
 //! extremal matrix numbers:
 //!   - `z22`: K_{2,2}-free m x n binary matrices (OEIS A072567 & ZeroThesis `zarankiewicz-c4-free`)
-//!            Active open targets: 32x32 (189 <= z <= 190), 43x43 (290 <= z <= 294), 25..30, 33..42.
+//!     Active open targets: 32x32 (189 <= z <= 190), 43x43 (290 <= z <= 294), 25..30, 33..42.
 //!   - `z23`: K_{2,3}-free m x n binary matrices (OEIS A006613).
 //!   - `z33`: K_{3,3}-free m x n binary matrices (OEIS A001198)
-//!            Brand-new open frontier (Nov 28, 2026): 23x24 (230 <= z <= 234), 24x24 (240 <= z <= 245), 25x25+.
+//!     Brand-new open frontier (Nov 28, 2026): 23x24 (230 <= z <= 234), 24x24 (240 <= z <= 245), 25x25+.
 //!
 //! Uses exact O(col_deg) bitwise updates for z22/z23 and L1-register O(d^2) bitwise updates for z33,
 //! paired with our 11:10 dense-rewiring ratio, periodic greedy max-clash repair + refill,
