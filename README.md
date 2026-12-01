@@ -4,18 +4,20 @@ Applied mathematics, deterministic integer search, and verifiable engineering fr
 
 ---
 
-## Verified New Lower Bounds on Zarankiewicz Numbers $z(m, n; 3, 3)$
+## $K_{3,3}$-free witnesses for Zarankiewicz numbers $z(m, n; 3, 3)$
 
-Using a deterministic, **zero-float (`u64` bitmask, integer Q16.16/Q60)** simulated annealing and greedy max-clash repair engine written in Rust (`zarankiewicz_hunter`), we construct four $K_{3,3}$-free binary matrices that improve the best previously published lower bounds for the Zarankiewicz problem $z(m, n; 3, 3)$ (the maximum number of $1$s in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$ submatrix; OEIS [A001198](https://oeis.org/A001198) family).
+Using a deterministic, **zero-float (`u64` bitmask, integer Q16.16/Q60)** simulated annealing and greedy max-clash repair engine written in Rust (`zarankiewicz_hunter`), we construct four $K_{3,3}$-free binary matrices for the Zarankiewicz problem $z(m, n; 3, 3)$ (the maximum number of $1$s in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$ submatrix; OEIS [A001198](https://oeis.org/A001198) family).
+
+**Prior work.** These four cells were settled at the same or higher values before this release. J. Amaro published witnesses for $z(15,22;3,3) \ge 150$, $z(15,23;3,3) \ge 156$, $z(16,22;3,3) \ge 158$ and $z(16,23;3,3) \ge 163$ on 24 October 2026 ([joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz)). Our witnesses are independent constructions by a different method: they equal the best known lower bound for $15 \times 22$ and $16 \times 23$, and fall one short of it for $15 \times 23$ and $16 \times 22$. They do not improve any known bound. An earlier version of this README described them as improvements on bounds attributed to a preprint we have not been able to locate; that claim is withdrawn.
 
 All runs were executed from an empty zero matrix on an 8-thread consumer workstation in under 4 minutes per target, with zero floating-point operations anywhere in the search binary.
 
-| Matrix Size ($m \times n$) | Previous Best Lower Bound | **New Lower Bound** | Gain | Row Deg | Col Deg | Witness File | SHA-256 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **$15 \times 22$** | 148 *(KSL, Aug 2026)* | **150** | **+2** | 9–11 | 6–7 | [`witnesses/z33/bsg_z33_15x22_ones150.txt`](witnesses/z33/bsg_z33_15x22_ones150.txt) | `44e441dd762215e1cc1b1fa31c314cd53342cb9b619332b054bb0bde7e0cf835` |
-| **$15 \times 23$** | 154 *(KSL, Aug 2026)* | **155** | **+1** | 10–12 | 5–7 | [`witnesses/z33/bsg_z33_15x23_ones155.txt`](witnesses/z33/bsg_z33_15x23_ones155.txt) | `577f3543252ad3110854956372f7aed661192bd9204bd547638d40878c7587c3` |
-| **$16 \times 22$** | 156 *(KSL, Aug 2026)* | **157** | **+1** | 8–12 | 6–8 | [`witnesses/z33/bsg_z33_16x22_ones157.txt`](witnesses/z33/bsg_z33_16x22_ones157.txt) | `1318e825dd5a13a3ebfa453124562c462776cbf64df634bce49f36800bfd2f16` |
-| **$16 \times 23$** | 161 *(KSL, Aug 2026)* | **163** | **+2** | 8–12 | 6–8 | [`witnesses/z33/bsg_z33_16x23_ones163.txt`](witnesses/z33/bsg_z33_16x23_ones163.txt) | `9e301120e625bb437251c0ec4d42b7fda8524bb493c4a3903acd14ce7899404a` |
+| Matrix Size ($m \times n$) | Our Witness (1s) | Best Known Lower Bound | Row Deg | Col Deg | Witness File | SHA-256 |
+| :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **$15 \times 22$** | 150 | 150 *(Amaro, Oct 2026)* | 9–11 | 6–7 | [`witnesses/z33/bsg_z33_15x22_ones150.txt`](witnesses/z33/bsg_z33_15x22_ones150.txt) | `44e441dd762215e1cc1b1fa31c314cd53342cb9b619332b054bb0bde7e0cf835` |
+| **$15 \times 23$** | 155 | 156 *(Amaro, Oct 2026)* | 10–12 | 5–7 | [`witnesses/z33/bsg_z33_15x23_ones155.txt`](witnesses/z33/bsg_z33_15x23_ones155.txt) | `577f3543252ad3110854956372f7aed661192bd9204bd547638d40878c7587c3` |
+| **$16 \times 22$** | 157 | 158 *(Amaro, Oct 2026)* | 8–12 | 6–8 | [`witnesses/z33/bsg_z33_16x22_ones157.txt`](witnesses/z33/bsg_z33_16x22_ones157.txt) | `1318e825dd5a13a3ebfa453124562c462776cbf64df634bce49f36800bfd2f16` |
+| **$16 \times 23$** | 163 | 163 *(Amaro, Oct 2026)* | 8–12 | 6–8 | [`witnesses/z33/bsg_z33_16x23_ones163.txt`](witnesses/z33/bsg_z33_16x23_ones163.txt) | `9e301120e625bb437251c0ec4d42b7fda8524bb493c4a3903acd14ce7899404a` |
 
 ### Construction Provenance
 * **$z(15, 22; 3, 3) \ge 150$:** Direct cold solve from the all-zero matrix (`seed = 27`, 3.1 min wall time across 8 threads, 700,700 $3\times 3$ submatrices exhaustively checked with 0 violations).
@@ -33,7 +35,7 @@ Do not trust the solver—verify every witness directly using the standalone Pyt
 # Run built-in positive and counter-example self-tests
 python check.py selftest
 
-# Verify all four K_{3,3}-free record witnesses
+# Verify all four K_{3,3}-free witnesses
 python check.py z33 witnesses/z33/bsg_z33_15x22_ones150.txt
 python check.py z33 witnesses/z33/bsg_z33_15x23_ones155.txt
 python check.py z33 witnesses/z33/bsg_z33_16x22_ones157.txt
@@ -61,19 +63,12 @@ cargo run --release --bin zarankiewicz_hunter -- z33 --rows 16 --cols 23 --pen-w
 
 ---
 
-## Additional Verified Frontier Reproductions
-
-Using the same zero-float architecture (`c4_hunter` and `zarankiewicz_hunter`), we also independently reproduced the following open-frontier benchmarks from zero starting states:
-* **$C_4$-free graphs $\text{ex}(50, C_4) \ge 181$:** Independently solved the `math-market/c4-free-50` threshold ($>179$) at **181 edges** (degree histogram `38×7, 12×8`, 0 four-cycles), matching EventCompute's October 2026 submission, alongside matching Brendan McKay's published OEIS [A006855](https://oeis.org/A006855) bounds across $n = 41 \dots 49$.
-* **Zarankiewicz $z(23, 24; 3, 3) \ge 230$, $z(32, 32; 2, 2) \ge 189$, $z(43, 43; 2, 2) \ge 290$:** Matched current open lower bounds on OEIS A001198 / A072567 and the 28 November 2026 $K_{3,3}$ frontier.
-
----
-
 ## Prior Art & References
 
-1. A. Saurabh, *"Five improved lower bounds for Zarankiewicz numbers $z(m, n; 3, 3)$"*, arXiv:2608.26603 (27 August 2026).
-2. Korea Superintelligence Labs (*Machina Mathematica*), *"Improved Lower Bounds for Zarankiewicz Numbers $z(m, n; 3, 3)$"*, Ideosphere preprint (29 August 2026) — established prior best lower bounds `148` ($15\times 22$), `154` ($15\times 23$), `156` ($16\times 22$), and `161` ($16\times 23$).
-3. OEIS Foundation Inc., Sequences [A001198](https://oeis.org/A001198), [A072567](https://oeis.org/A072567), and [A006855](https://oeis.org/A006855).
+1. J. Amaro, *"Improved bounds and two exact values for the Zarankiewicz numbers $z(m, n; 3, 3)$"*, [github.com/joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz) (24 October 2026): best known lower bounds `150` ($15\times 22$), `156` ($15\times 23$), `158` ($16\times 22$) and `163` ($16\times 23$).
+2. J. Bhan, N. Nobili, S. Raghuraman and P. Langer, *"New Bounds for Zarankiewicz Numbers via Reinforced LLM Evolutionary Search"*, arXiv:2605.01120 (May 2026).
+3. A. Saurabh, *"Five improved lower bounds for Zarankiewicz numbers $z(m, n; 3, 3)$"*, arXiv:2608.26603 (August 2026); other cells.
+4. OEIS Foundation Inc., Sequences [A001198](https://oeis.org/A001198), [A072567](https://oeis.org/A072567), and [A006855](https://oeis.org/A006855).
 
 ---
 

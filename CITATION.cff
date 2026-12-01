@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these witnesses, bounds, or zero-float Rust tools, please cite this release."
-title: "green-brierley-trent-polymath: Four Improved Lower Bounds for Zarankiewicz Numbers z(m, n; 3, 3) via Deterministic Zero-Float Integer Search"
+title: "green-brierley-trent-polymath: K3,3-free witnesses for Zarankiewicz numbers z(m, n; 3, 3) via deterministic zero-float integer search"
 type: software
 authors:
   - family-names: "Brierley"
