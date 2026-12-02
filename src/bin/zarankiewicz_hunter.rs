@@ -1,17 +1,19 @@
 //! `zarankiewicz_hunter`: Zero-float u64-bitset hunter for open Zarankiewicz
 //! extremal matrix numbers:
 //!   - `z22`: K_{2,2}-free m x n binary matrices (OEIS A072567 & ZeroThesis `zarankiewicz-c4-free`)
-//!            Active open targets: 32x32 (189 <= z <= 190), 43x43 (290 <= z <= 294), 25..30, 33..42.
+//!     Active open targets: 32x32 (189 <= z <= 190), 43x43 (290 <= z <= 294), 25..30, 33..42.
 //!   - `z23`: K_{2,3}-free m x n binary matrices (OEIS A006613).
 //!   - `z33`: K_{3,3}-free m x n binary matrices (OEIS A001198)
-//!            Brand-new open frontier (Nov 28, 2026): 23x24 (230 <= z <= 234), 24x24 (240 <= z <= 245), 25x25+.
+//!     Brand-new open frontier (Nov 28, 2026): 23x24 (230 <= z <= 233), 24x24 (240 <= z <= 243), 25x25+.
 //!
 //! Uses exact O(col_deg) bitwise updates for z22/z23 and L1-register O(d^2) bitwise updates for z33,
 //! paired with our 11:10 dense-rewiring ratio, periodic greedy max-clash repair + refill,
-//! reheated polishing, independent exact verification, and `.txt` witness export for `check.py`.
+//! reheated polishing, independent exact verification, and `.txt` witness export for `scripts/check.py`.
 //!
 //! Zero floating-point types or operations anywhere in the binary.
 
+#![forbid(unsafe_code)]
+#![deny(clippy::float_arithmetic)]
 #![allow(clippy::needless_range_loop, clippy::too_many_arguments)]
 
 use std::fs::{self, OpenOptions};
@@ -192,8 +194,8 @@ fn ref_z33(m: usize, n: usize) -> &'static str {
         (21, 21) => "Exact (Nov 2026): z(21,21;3,3) = 193",
         (22, 22) => "Exact (Nov 2026): z(22,22;3,3) = 210",
         (23, 23) => "Exact (Nov 2026): z(23,23;3,3) = 225",
-        (23, 24) | (24, 23) => "OPEN (Nov 28, 2026): 230 <= z(23,24;3,3) <= 234 (hit 231+ -> NEW RECORD!)",
-        (24, 24) => "OPEN (Nov 28, 2026): 240 <= z(24,24;3,3) <= 245 (hit 241+ -> NEW RECORD!)",
+        (23, 24) | (24, 23) => "OPEN: 230 <= z(23,24;3,3) <= 233 (upper bound: Albayrak, Zenodo 24734930, 2 Dec 2026; hit 231+ -> new lower bound)",
+        (24, 24) => "OPEN: 240 <= z(24,24;3,3) <= 243 (Davies, Hexagon 2611.01224, Nov 2026; hit 241+ -> new lower bound)",
         (25, 25) => "OPEN (Nov 28, 2026): z(25,25;3,3) frontier",
         _ => "OEIS A001198 Zarankiewicz z(m,n;3,3)",
     }
@@ -884,7 +886,7 @@ fn finish_report(
     if let Some(prefix) = out_prefix {
         let path = format!("{prefix}_{mode}_{m}x{n}_ones{}.txt", best.best_ones);
         match export_matrix_txt(&path, m, n, &best.best_rows) {
-            Ok(()) => println!("  witness saved    {path} (verify with: python check.py {mode} {path})"),
+            Ok(()) => println!("  witness saved    {path} (verify with: python3 scripts/check.py {mode} {path})"),
             Err(e) => {
                 eprintln!("{e}");
                 return ExitCode::FAILURE;
@@ -896,6 +898,17 @@ fn finish_report(
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
+    // The energy is pen_weight * violations - one_weight * ones in i64 with
+    // overflow checks off in release; bounded weights keep it far from wrapping.
+    let (pen_w, one_w) = match &cli.cmd {
+        Command::Z22 { pen_weight, one_weight, .. }
+        | Command::Z23 { pen_weight, one_weight, .. }
+        | Command::Z33 { pen_weight, one_weight, .. } => (*pen_weight, *one_weight),
+    };
+    if !(1..=1_000_000).contains(&pen_w) || !(1..=1_000_000).contains(&one_w) {
+        eprintln!("refused: --pen-weight and --one-weight must each be between 1 and 1000000");
+        return ExitCode::from(2);
+    }
     match cli.cmd {
         Command::Z22 { rows, cols, pen_weight, one_weight, runs, sweeps, reheats, seed, t_start, t_end, out_prefix, log, verbose } => {
             let m = rows;

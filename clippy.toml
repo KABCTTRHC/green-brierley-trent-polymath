@@ -1,0 +1,14 @@
+# Clippy configuration.
+#
+# `allow-unwrap-in-tests` / `allow-expect-in-tests` are what make
+# `clippy::unwrap_used` and `clippy::expect_used` usable at all in this
+# repository. Those two lints are denied in Cargo.toml's `[lints]` table so that
+# production code has no panic paths; without these exemptions the same deny
+# would land on ~255 `#[cfg(test)]` sites where unwrapping is exactly right --
+# a test that unwraps a `Result` it expects to be `Ok` IS the assertion, and
+# rewriting it to propagate would make it a worse test.
+#
+# The exemption is scoped by clippy to `#[cfg(test)]` items and `#[test]`
+# functions, so it cannot leak into a shipped code path.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

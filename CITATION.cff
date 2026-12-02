@@ -6,10 +6,10 @@ authors:
   - family-names: "Brierley"
     given-names: "Kurtis"
     affiliation: "Brierley Sovereign Group (Nottingham, UK)"
-date-released: 2026-11-29
-version: "1.0.0"
+date-released: 2026-12-02
+version: "1.0.1"
 license: "Apache-2.0"
-doi: "10.5281/zenodo.24665078"
+doi: "10.5281/zenodo.24665077"
 url: "https://github.com/KABCTTRHC/green-brierley-trent-polymath"
 keywords:
   - zarankiewicz-problem

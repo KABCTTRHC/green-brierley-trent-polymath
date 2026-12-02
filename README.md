@@ -29,17 +29,17 @@ All runs were executed from an empty zero matrix on an 8-thread consumer worksta
 
 ## Independent Verification (Zero Dependencies)
 
-Do not trust the solver—verify every witness directly using the standalone Python 3 checker [`check.py`](check.py) (standard library only, no third-party packages):
+Do not trust the solver—verify every witness directly using the standalone Python 3 checker [`scripts/check.py`](scripts/check.py) (standard library only, no third-party packages):
 
 ```bash
 # Run built-in positive and counter-example self-tests
-python check.py selftest
+python3 scripts/check.py selftest
 
 # Verify all four K_{3,3}-free witnesses
-python check.py z33 witnesses/z33/bsg_z33_15x22_ones150.txt
-python check.py z33 witnesses/z33/bsg_z33_15x23_ones155.txt
-python check.py z33 witnesses/z33/bsg_z33_16x22_ones157.txt
-python check.py z33 witnesses/z33/bsg_z33_16x23_ones163.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_15x22_ones150.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_15x23_ones155.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_16x22_ones157.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_16x23_ones163.txt
 ```
 
 Exit code `0` confirms the exact matrix dimensions, total $1$s count, zero $K_{3,3}$ submatrices, and SHA-256 digest.
@@ -63,6 +63,28 @@ cargo run --release --bin zarankiewicz_hunter -- z33 --rows 16 --cols 23 --pen-w
 
 ---
 
+## Other outputs (1 December 2026)
+
+None of these improves a published bound.
+
+* **Two more $z(m,n;3,3)$ cells.** [`outputs/z33_adjacent/`](outputs/z33_adjacent/) holds $16 \times 24$ with 167 ones and $17 \times 23$ with 171 ones, both $K_{3,3}$-free under `scripts/check.py`. These shapes lie outside the published tables we checked (Amaro's covers $m \le 16$, $n \le 23$), so we make no claim about them yet.
+* **Quaternary Legendre pairs, calibration.** [`outputs/qlp/witnesses/`](outputs/qlp/witnesses/) holds five Hadamard matrices, of orders 12, 20, 28, 36 and 44, built by `qlp_frontier` from quaternary Legendre pairs of lengths 2 to 10. Each satisfies $HH^\top = nI$ exactly. Hadamard matrices of these orders have long been known: these files check the method, not the frontier.
+* **Quaternary Legendre pairs, length 70.** Of 64 runs, none found a pair. The independent Python recomputation (`scripts/cross_verify_qlp_frontier.py`) agrees with every record ([`outputs/qlp/qlp70_report.json`](outputs/qlp/qlp70_report.json)).
+
+The console captures in `outputs/` are UTF-16LE, as written by PowerShell. To read one, run `iconv -f UTF-16LE -t UTF-8 <file>`.
+
+---
+
+## Code audit (v1.0.1)
+
+* `zarankiewicz_hunter` and `frontier_metrology` now carry `#![forbid(unsafe_code)]` and `#![deny(clippy::float_arithmetic)]`, as the newer binaries already did. `Cargo.toml` denies `unsafe_code`, `clippy::all`, `unwrap_used` and `expect_used` for the whole crate. `cargo clippy --all-targets -- -D warnings` and `cargo test --all-targets` pass.
+* `zarankiewicz_hunter` refuses `--pen-weight` or `--one-weight` outside 1 to 1,000,000, where the integer energy could overflow. Its frontier notes now read $230 \le z(23,24;3,3) \le 233$ (upper bound: Albayrak, Zenodo 24734930) and $240 \le z(24,24;3,3) \le 243$ (Davies, arXiv:2611.01224). Search trajectories are unchanged, so seeds 27 and 23 still reproduce the published files byte for byte.
+* `frontier_metrology`'s constant for $2\pi \cdot 2^{40}$ was 15,199,741 too large, which put cosine errors of up to 3,711 Q30 units in the last place into its output. It is now $6\,908\,435\,304\,715$. The cooling schedule no longer undershoots its final temperature, and a new test pins the cosine at known angles.
+* `flash_metrology.rs`, a stale duplicate of `frontier_metrology.rs` carrying the wrong constant, is removed.
+* `qlp_frontier_v2`'s seed-polish schedule is back to the values that pass its own unit test.
+
+---
+
 ## Prior Art & References
 
 1. J. Amaro, *"Improved bounds and two exact values for the Zarankiewicz numbers $z(m, n; 3, 3)$"*, [github.com/joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz) (24 October 2026): best known lower bounds `150` ($15\times 22$), `156` ($15\times 23$), `158` ($16\times 22$) and `163` ($16\times 23$).
@@ -72,7 +94,7 @@ cargo run --release --bin zarankiewicz_hunter -- z33 --rows 16 --cols 23 --pen-w
 
 ---
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665078.svg)](https://doi.org/10.5281/zenodo.24665078)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665077.svg)](https://doi.org/10.5281/zenodo.24665077)
 
 ---
 
@@ -84,10 +106,23 @@ green-brierley-trent-polymath/
 ├── CITATION.cff
 ├── LICENSE
 ├── README.md
-├── check.py
+├── clippy.toml
+├── scripts/
+│   ├── check.py                          # zero-dependency witness checker
+│   ├── cross_verify_bs_turyn_frontier.py
+│   └── cross_verify_qlp_frontier.py
 ├── src/
 │   └── bin/
-│       └── zarankiewicz_hunter.rs
+│       ├── zarankiewicz_hunter.rs
+│       ├── frontier_metrology.rs
+│       ├── qlp_frontier.rs
+│       ├── qlp_frontier_v2.rs
+│       ├── verify_qlp_frontier.rs
+│       ├── verify_bs_turyn_frontier.rs
+│       └── schur6_frontier.rs
+├── outputs/
+│   ├── qlp/                              # calibration lifts and the length-70 search
+│   └── z33_adjacent/                     # 16x24 and 17x23
 └── witnesses/
     └── z33/
         ├── bsg_z33_15x22_ones150.txt
