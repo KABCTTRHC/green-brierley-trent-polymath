@@ -8,7 +8,7 @@ Applied mathematics, deterministic integer search, and verifiable engineering fr
 
 Using a deterministic, **zero-float (`u64` bitmask, integer Q16.16/Q60)** simulated annealing and greedy max-clash repair engine written in Rust (`zarankiewicz_hunter`), we construct four $K_{3,3}$-free binary matrices for the Zarankiewicz problem $z(m, n; 3, 3)$ (the maximum number of $1$s in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$ submatrix; OEIS [A001198](https://oeis.org/A001198) family).
 
-**Prior work.** These four cells were settled at the same or higher values before this release. J. Amaro published witnesses for $z(15,22;3,3) \ge 150$, $z(15,23;3,3) \ge 156$, $z(16,22;3,3) \ge 158$ and $z(16,23;3,3) \ge 163$ on 24 October 2026 ([joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz)). Our witnesses are independent constructions by a different method: they equal the best known lower bound for $15 \times 22$ and $16 \times 23$, and fall one short of it for $15 \times 23$ and $16 \times 22$. They do not improve any known bound. An earlier version of this README described them as improvements on bounds attributed to a preprint we have not been able to locate; that claim is withdrawn.
+**Prior work.** These four cells were settled at the same or higher values before this release. J. Amaro published witnesses for $z(15,22;3,3) \ge 150$, $z(15,23;3,3) \ge 156$, $z(16,22;3,3) \ge 158$ and $z(16,23;3,3) \ge 163$ on 24 October 2026 ([joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz)). Our witnesses are independent constructions by a different method: they equal the best known lower bound for $15 \times 22$ and $16 \times 23$, and fall one short of it for $15 \times 23$ and $16 \times 22$. They do not improve any known bound. Version 1.0.0 (29 November 2026) described them as improvements on bounds attributed to a preprint we have not been able to locate. That claim was withdrawn in v1.0.1 (2 December 2026), and the v1.0.0 release page now carries a withdrawal notice. Cite v1.0.1 or later, or the concept DOI below.
 
 All runs were executed from an empty zero matrix on an 8-thread consumer workstation in under 4 minutes per target, with zero floating-point operations anywhere in the search binary.
 
@@ -67,7 +67,7 @@ cargo run --release --bin zarankiewicz_hunter -- z33 --rows 16 --cols 23 --pen-w
 
 None of these improves a published bound.
 
-* **Two more $z(m,n;3,3)$ cells.** [`outputs/z33_adjacent/`](outputs/z33_adjacent/) holds $16 \times 24$ with 167 ones and $17 \times 23$ with 171 ones, both $K_{3,3}$-free under `scripts/check.py`. These shapes lie outside the published tables we checked (Amaro's covers $m \le 16$, $n \le 23$), so we make no claim about them yet.
+* **Two more $z(m,n;3,3)$ cells.** [`outputs/z33_adjacent/`](outputs/z33_adjacent/) holds $16 \times 24$ with 167 ones and $17 \times 23$ with 171 ones, both $K_{3,3}$-free under `scripts/check.py`. Neither is new. B. Borsik's table (BSc thesis, 2025) already lists 168 for $16 \times 24$, one more than ours, and 171 for $17 \times 23$, the same as ours. *(Corrected 9 December 2026. This note first said the two shapes lay outside the published tables we had checked.)*
 * **Quaternary Legendre pairs, calibration.** [`outputs/qlp/witnesses/`](outputs/qlp/witnesses/) holds five Hadamard matrices, of orders 12, 20, 28, 36 and 44, built by `qlp_frontier` from quaternary Legendre pairs of lengths 2 to 10. Each satisfies $HH^\top = nI$ exactly. Hadamard matrices of these orders have long been known: these files check the method, not the frontier.
 * **Quaternary Legendre pairs, length 70.** Of 64 runs, none found a pair. The independent Python recomputation (`scripts/cross_verify_qlp_frontier.py`) agrees with every record ([`outputs/qlp/qlp70_report.json`](outputs/qlp/qlp70_report.json)).
 
@@ -85,12 +85,20 @@ The console captures in `outputs/` are UTF-16LE, as written by PowerShell. To re
 
 ---
 
+## Literature update (9 December 2026)
+
+Two frontier notes in `zarankiewicz_hunter` are now out of date, because J. Davies has settled both cells. His repository, [jasondavies/zarankiewicz-numbers](https://github.com/jasondavies/zarankiewicz-numbers), gives $z(24,24;3,3) = 240$ (2 December 2026) and $z(23,24;3,3) = 230$ (3 December 2026), each with a witness and replayable exhaustive proofs. Both witnesses pass `scripts/check.py`. The exclusions are his, and we have not replayed them. The notes in the code still give the older ranges.
+
+---
+
 ## Prior Art & References
 
 1. J. Amaro, *"Improved bounds and two exact values for the Zarankiewicz numbers $z(m, n; 3, 3)$"*, [github.com/joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz) (24 October 2026): best known lower bounds `150` ($15\times 22$), `156` ($15\times 23$), `158` ($16\times 22$) and `163` ($16\times 23$).
 2. J. Bhan, N. Nobili, S. Raghuraman and P. Langer, *"New Bounds for Zarankiewicz Numbers via Reinforced LLM Evolutionary Search"*, arXiv:2605.01120 (May 2026).
 3. A. Saurabh, *"Five improved lower bounds for Zarankiewicz numbers $z(m, n; 3, 3)$"*, arXiv:2608.26603 (August 2026); other cells.
-4. OEIS Foundation Inc., Sequences [A001198](https://oeis.org/A001198), [A072567](https://oeis.org/A072567), and [A006855](https://oeis.org/A006855).
+4. J. Davies, *"Exact square and near-square Zarankiewicz numbers for $K_{3,3}$ through order 23"*, preprint hexagon:2611.01224 (November 2026), and [github.com/jasondavies/zarankiewicz-numbers](https://github.com/jasondavies/zarankiewicz-numbers): $z(24,24;3,3) = 240$ (2 December 2026) and $z(23,24;3,3) = 230$ (3 December 2026).
+5. B. Borsik, BSc thesis, Budapest University of Technology and Economics (2025); matrices at [github.com/balazsborsik/Zarankiewicz](https://github.com/balazsborsik/Zarankiewicz): lower bounds `168` ($16\times 24$) and `171` ($17\times 23$).
+6. OEIS Foundation Inc., Sequences [A001198](https://oeis.org/A001198), [A072567](https://oeis.org/A072567), and [A006855](https://oeis.org/A006855).
 
 ---
 
