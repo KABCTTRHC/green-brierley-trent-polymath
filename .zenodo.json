@@ -1,0 +1,51 @@
+{
+  "title": "green-brierley-trent-polymath: K3,3-free witnesses for Zarankiewicz numbers z(m, n; 3, 3) via deterministic zero-float integer search",
+  "upload_type": "dataset",
+  "version": "1.1.0",
+  "description": "<p>K3,3-free 0/1 matrices for the Zarankiewicz problem z(m, n; 3, 3), the largest number of 1s in an m &times; n binary matrix with no 3 &times; 3 all-1 submatrix (OEIS A001198 family), the deterministic, integer-only Rust tools that found them (zarankiewicz_hunter: simulated annealing and greedy max-clash repair on u64 bitmasks, with Q16.16 and Q60 integer arithmetic), and, from version 1.1.0, replayable exhaustive-search logs that confirm four values other people published first.</p><p>Version 1.1.0 adds:<br>- independent confirmations of z(8,24;3,3) = 97 and z(9,24;3,3) = 106: exhaustive searches by two programs that share no code (J. Amaro's orderly program and our z33_exhaust), whose node counts agree at every level. Both values were first stated in A. Dunbar's ledger, whose proofs are not public; the lower bounds are B. Borsik's (2025);<br>- a further proof that z(13,19;3,3) &le; 120, by the same two programs with 240 chunks each and no SAT solver or linear programming. The value was first proved by O. Fedorenko (Zenodo 23637633), and also by S. Iordanis (Zenodo 24514126);<br>- a 17 &times; 19 matrix with 150 ones, which meets the published upper bound (deleting a column from J. Davies's z(17,18;3,3) = 143), so z(17,19;3,3) = 150. Dunbar's ledger states this value first, with a witness;<br>- the search engine z33_exhaust and scripts/compare_engines.py, which replays every comparison;<br>- COMMITMENT.md: SHA-256 commitments to unpublished upper bounds for z(m, n; 3, 3) with 13 to 18 rows, to be released after outside review, and to the integer-refereed results of one run on IBM quantum hardware (13 December 2026);<br>- the README corrections of 10 December 2026, the hunter's frontier notes updated to Davies's exact values z(23,24;3,3) = 230 and z(24,24;3,3) = 240, and updated sources.</p><p>Witnesses. Each can be checked with the included check.py, a standard-library Python verifier that tests every 3 &times; 3 submatrix and prints the file's SHA-256:<br>- 15 &times; 22 with 150 ones (direct solve from the all-zero matrix, seed 27); SHA-256 44e441dd762215e1cc1b1fa31c314cd53342cb9b619332b054bb0bde7e0cf835<br>- 15 &times; 23 with 155 ones (the 16 &times; 23 matrix with one row deleted); SHA-256 577f3543252ad3110854956372f7aed661192bd9204bd547638d40878c7587c3<br>- 16 &times; 22 with 157 ones (the 16 &times; 23 matrix with one column deleted); SHA-256 1318e825dd5a13a3ebfa453124562c462776cbf64df634bce49f36800bfd2f16<br>- 16 &times; 23 with 163 ones (direct solve from the all-zero matrix, seed 23); SHA-256 9e301120e625bb437251c0ec4d42b7fda8524bb493c4a3903acd14ce7899404a<br>- added in version 1.0.1: 16 &times; 24 with 167 ones and 17 &times; 23 with 171 ones;<br>- added in version 1.1.0: 13 &times; 19 with 120 ones and 17 &times; 19 with 150 ones (SHA-256 9d3fa68ad609ac2ec57f00d7191b5c2d5da75afa6e08b00460f7970a8e89b41f), and the column-24 grids of the search chain, among them 8 &times; 24 with 97 ones and 9 &times; 24 with 106.</p><p>Seeds 27 and 23 reproduce the 15 &times; 22 and 16 &times; 23 files byte for byte, and seed 2017049 the 17 &times; 19 file.</p><p>None of these improves a known bound. They are independent constructions by a different method. The best published lower bounds for these six shapes are 150, 156, 158, 163, 168 and 171, first published in B. Borsik's BSc thesis (2025). Our matrices equal them for 15 &times; 22, 16 &times; 23 and 17 &times; 23, and are one short for 15 &times; 23, 16 &times; 22 and 16 &times; 24. For 15 &times; 22, 15 &times; 23, 16 &times; 22 and 16 &times; 23, J. Amaro and O. Fedorenko later reached the same values independently (October 2026). An earlier version of this description called the first four matrices improvements on known bounds; that claim is withdrawn.</p><p>Version 1.0.1 also adds code-audit fixes and, as a calibration of the search tools, Hadamard matrices of orders 12 to 44 built from quaternary Legendre pairs.</p><p>Source repository: https://github.com/KABCTTRHC/green-brierley-trent-polymath (Apache-2.0).</p><p>Sources<br>- B. Borsik, Zarankiewicz-sz&aacute;mok als&oacute; becsl&eacute;se szemi random algoritmusokkal, BSc thesis, Budapest University of Technology and Economics (2025); matrices at github.com/balazsborsik/Zarankiewicz.<br>- A. Norris, Improved lower bounds for Zarankiewicz numbers z(m,n;3,3) from simulated annealing, Zenodo, doi:10.5281/zenodo.22985558 (September 2026).<br>- J. Amaro, Improved bounds and two exact values for the Zarankiewicz numbers z(m,n;3,3), github.com/joaoamaro70/zarankiewicz (24 October 2026), with literature.csv.<br>- O. Fedorenko, The Zarankiewicz number z(13, 19; 3, 3) equals 120: a certified proof, Zenodo, doi:10.5281/zenodo.23637633 (25 October 2026).<br>- S. Iordanis, Zenodo 24514126, 24975650 and 25012034 (24 November to 9 December 2026), whose titles state z(13,19;3,3) = 120, z(14,19;3,3) = 128, z(15,19;3,3) = 136 and z(15,20;3,3) &le; 142.<br>- A. Dunbar, a ledger of Zarankiewicz values with witnesses, github.com/iscottyd/zarankiewicz (snapshots of November and December 2026).<br>- C. D. Montilva Guillen, Self-Contained Lean 4 Kernel-Certified Upper and Lower Bounds for Zarankiewicz Numbers z(m, n; 3, 3), Zenodo, doi:10.5281/zenodo.24692101 (30 November 2026).<br>- J. Bhan, N. Nobili, S. Raghuraman and P. Langer, New Bounds for Zarankiewicz Numbers via Reinforced LLM Evolutionary Search, arXiv:2605.01120 (May 2026).<br>- A. Saurabh, Five improved lower bounds for Zarankiewicz numbers z(m,n;3,3), arXiv:2608.26603 (August 2026).<br>- J. Tan, An attack on Zarankiewicz's problem through SAT solving, arXiv:2203.02283 (2022).<br>- J. Davies, hexagon:2611.01224 (November 2026), and github.com/jasondavies/zarankiewicz-numbers: z(23,24;3,3) = 230 and z(24,24;3,3) = 240 (December 2026).<br>- J. Wei, Zenodo 24553293 (26 November 2026): z(16,17;3,3) = 132, z(16,18;3,3) = 137 and z(16,19;3,3) &le; 143.<br>- A. Albayrak, Zenodo 24734930 (2 December 2026): z(23,24;3,3) &le; 233, since superseded by Davies's exact value.<br>- Chen, Zhu and Long, A new lower bound for the sixth Schur number: S(6) &ge; 537, arXiv:2610.31362 (22 October 2026).<br>- H. Fredricksen and M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur numbers, Electronic Journal of Combinatorics 7 (2000) R32.<br>- R. Ageron, P. Casteras, T. Pellerin, Y. Portella, A. Rimmel and J. Tomasik, New lower bounds for Schur and weak Schur numbers, arXiv:2112.03175 (2022); M. J. H. Heule, Schur Number Five, AAAI-18.<br>- Egan, Kotsireas, Lon and &Oacute; Cath&aacute;in, Recent progress in the construction of Hadamard matrices, arXiv:2610.27175 (October 2026).<br>- C. Dzoba, New lower bounds for binary constant-weight codes from prescribed-automorphism search, and two quantum codes meeting their upper bounds, arXiv:2610.24025 (October 2026).<br>- FunSearch and Structured SAT Search for Weak Schur Partitions, arXiv:2611.22032 (November 2026): WS(5) &ge; 207.<br>- Kotsireas, Koutschan and Winterhof, Quaternary Legendre pairs II, arXiv:2408.16318.<br>- Public repository mysticflounder/schur-538 (a Lean 4 check of a six-colouring of {1, ..., 538}) and OEIS A030126.</p>",
+  "creators": [
+    {
+      "name": "Brierley, Kurtis",
+      "affiliation": "Brierley Sovereign Group Ltd"
+    }
+  ],
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Zarankiewicz problem",
+    "extremal graph theory",
+    "K3,3-free matrices",
+    "OEIS A001198",
+    "Rust",
+    "deterministic fixed-point",
+    "exhaustive search",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23637633",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.24514126",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/iscottyd/zarankiewicz",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/jasondavies/zarankiewicz-numbers",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/balazsborsik/Zarankiewicz",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/joaoamaro70/zarankiewicz",
+      "relation": "references"
+    }
+  ]
+}

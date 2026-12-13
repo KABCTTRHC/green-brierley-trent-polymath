@@ -1,0 +1,5 @@
+13x19 T=121, 240 chunks each, every chunk ending with a count of 0: same node totals at every level
+  confirmations/z13x19_T121/orderly
+    [10, 248, 4149, 82579, 3088113, 151123151, 2658502184, 7949710510, 1633608139, 14091995, 5172, 105, 0]
+  confirmations/z13x19_T121/exhaust
+    [10, 248, 4149, 82579, 3088113, 151123151, 2658502184, 7949710510, 1633608139, 14091995, 5172, 105, 0]

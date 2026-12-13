@@ -1,0 +1,598 @@
+$ orderly 24 1 24 24 -x
+N=24 F=1 T=24 Z=24
+FOUND
+# Z(1,24,3,3) >= 24
+111111111111111111111111
+
+exit 0
+$ orderly 24 2 48 24,48 -x
+N=24 F=2 T=48 Z=24,48
+FOUND
+# Z(2,24,3,3) >= 48
+111111111111111111111111
+111111111111111111111111
+
+exit 0
+$ orderly 24 3 72 24,48,72 -x
+N=24 F=3 T=72 Z=24,48,72
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 1  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=72): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 71 24,48,71 -x
+N=24 F=3 T=71 Z=24,48,71
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 1  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=71): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 70 24,48,70 -x
+N=24 F=3 T=70 Z=24,48,70
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 1  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=70): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 69 24,48,69 -x
+N=24 F=3 T=69 Z=24,48,69
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 2  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=69): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 68 24,48,68 -x
+N=24 F=3 T=68 Z=24,48,68
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 2  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=68): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 67 24,48,67 -x
+N=24 F=3 T=67 Z=24,48,67
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 2  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=67): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 66 24,48,66 -x
+N=24 F=3 T=66 Z=24,48,66
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 3  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=66): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 65 24,48,65 -x
+N=24 F=3 T=65 Z=24,48,65
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 3  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=65): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 64 24,48,64 -x
+N=24 F=3 T=64 Z=24,48,64
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 3  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=64): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 63 24,48,63 -x
+N=24 F=3 T=63 Z=24,48,63
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 4  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=63): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 62 24,48,62 -x
+N=24 F=3 T=62 Z=24,48,62
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 4  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=62): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 61 24,48,61 -x
+N=24 F=3 T=61 Z=24,48,61
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 4  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=61): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 60 24,48,60 -x
+N=24 F=3 T=60 Z=24,48,60
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 5  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=60): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 59 24,48,59 -x
+N=24 F=3 T=59 Z=24,48,59
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 5  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=59): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 58 24,48,58 -x
+N=24 F=3 T=58 Z=24,48,58
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 5  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=58): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 57 24,48,57 -x
+N=24 F=3 T=57 Z=24,48,57
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 6  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=57): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 56 24,48,56 -x
+N=24 F=3 T=56 Z=24,48,56
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 6  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=56): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 55 24,48,55 -x
+N=24 F=3 T=55 Z=24,48,55
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 6  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=55): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 54 24,48,54 -x
+N=24 F=3 T=54 Z=24,48,54
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 7  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=54): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 53 24,48,53 -x
+N=24 F=3 T=53 Z=24,48,53
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 7  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=53): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 52 24,48,52 -x
+N=24 F=3 T=52 Z=24,48,52
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 7  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=52): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 51 24,48,51 -x
+N=24 F=3 T=51 Z=24,48,51
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 8  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+final (>= T=51): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 3 50 24,48,50 -x
+N=24 F=3 T=50 Z=24,48,50
+FOUND
+# Z(3,24,3,3) >= 50
+111111111111111110000000
+111111111100000001111111
+110000000011111111111111
+
+exit 0
+$ orderly 24 4 66 24,48,50,66 -x
+N=24 F=4 T=66 Z=24,48,50,66
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 8  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=66): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 65 24,48,50,65 -x
+N=24 F=4 T=65 Z=24,48,50,65
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 8  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=65): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 64 24,48,50,64 -x
+N=24 F=4 T=64 Z=24,48,50,64
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 9  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=64): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 63 24,48,50,63 -x
+N=24 F=4 T=63 Z=24,48,50,63
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 9  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=63): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 62 24,48,50,62 -x
+N=24 F=4 T=62 Z=24,48,50,62
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 9  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=62): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 61 24,48,50,61 -x
+N=24 F=4 T=61 Z=24,48,50,61
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 9  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=61): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 60 24,48,50,60 -x
+N=24 F=4 T=60 Z=24,48,50,60
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 10  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=60): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 59 24,48,50,59 -x
+N=24 F=4 T=59 Z=24,48,50,59
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 10  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=59): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 58 24,48,50,58 -x
+N=24 F=4 T=58 Z=24,48,50,58
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 10  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=58): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 57 24,48,50,57 -x
+N=24 F=4 T=57 Z=24,48,50,57
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 10  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+final (>= T=57): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 4 56 24,48,50,56 -x
+N=24 F=4 T=56 Z=24,48,50,56
+FOUND
+# Z(4,24,3,3) >= 56
+111111111111110000000000
+111111000000001111111100
+110000111110001111100011
+001100110001111100011111
+
+exit 0
+$ orderly 24 5 70 24,48,50,56,70 -x
+N=24 F=5 T=70 Z=24,48,50,56,70
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 11  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+final (>= T=70): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 5 69 24,48,50,56,69 -x
+N=24 F=5 T=69 Z=24,48,50,56,69
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 11  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+final (>= T=69): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 5 68 24,48,50,56,68 -x
+N=24 F=5 T=68 Z=24,48,50,56,68
+FOUND
+# Z(5,24,3,3) >= 68
+111111111111110000000000
+111111100000001111111000
+110000011111001111100110
+001100011000111100011111
+000011000110110011011111
+
+exit 0
+$ orderly 24 6 81 24,48,50,56,68,81 -x
+N=24 F=6 T=81 Z=24,48,50,56,68,81
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 11  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+final (>= T=81): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 6 80 24,48,50,56,68,80 -x
+N=24 F=6 T=80 Z=24,48,50,56,68,80
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 11  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+final (>= T=80): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 6 79 24,48,50,56,68,79 -x
+N=24 F=6 T=79 Z=24,48,50,56,68,79
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 11  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+final (>= T=79): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 6 78 24,48,50,56,68,78 -x
+N=24 F=6 T=78 Z=24,48,50,56,68,78
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 12  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+final (>= T=78): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 6 77 24,48,50,56,68,77 -x
+N=24 F=6 T=77 Z=24,48,50,56,68,77
+FOUND
+# Z(6,24,3,3) >= 77
+111111111111110000000000
+111111100000001111110000
+110000011111001100001111
+001100011000111011101110
+100010000100110111011101
+000001100011111100110011
+
+exit 0
+$ orderly 24 7 89 24,48,50,56,68,77,89 -x
+N=24 F=7 T=89 Z=24,48,50,56,68,77,89
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 12  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+level  7: nodes 0  cand 0  nauty 0
+final (>= T=89): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 7 88 24,48,50,56,68,77,88 -x
+N=24 F=7 T=88 Z=24,48,50,56,68,77,88
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 12  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+level  7: nodes 0  cand 0  nauty 0
+final (>= T=88): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 7 87 24,48,50,56,68,77,87 -x
+N=24 F=7 T=87 Z=24,48,50,56,68,77,87
+FOUND
+# Z(7,24,3,3) >= 87
+111111111111110000000000
+111111100000001111111000
+110000011110001111000111
+001100011001111100110110
+000011000111100011111101
+100000100101011000101011
+010000100010110100011011
+
+exit 0
+$ orderly 24 8 99 24,48,50,56,68,77,87,99 -x
+N=24 F=8 T=99 Z=24,48,50,56,68,77,87,99
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 12  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+level  7: nodes 0  cand 0  nauty 0
+level  8: nodes 0  cand 0  nauty 0
+final (>= T=99): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 8 98 24,48,50,56,68,77,87,98 -x
+N=24 F=8 T=98 Z=24,48,50,56,68,77,87,98
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 12  cand 12  nauty 0
+level  2: nodes 440  cand 440  nauty 156
+level  3: nodes 9930  cand 13216  nauty 4545
+level  4: nodes 82806  cand 162997  nauty 44866
+level  5: nodes 332816  cand 1038078  nauty 284151
+level  6: nodes 234443  cand 1001162  nauty 284555
+level  7: nodes 74  cand 273  nauty 140
+level  8: nodes 0  cand 0  nauty 0
+final (>= T=98): 0 raw (modo prova)
+time 19.1s
+exit 0
+$ orderly 24 8 97 24,48,50,56,68,77,87,97 -x
+N=24 F=8 T=97 Z=24,48,50,56,68,77,87,97
+FOUND
+# Z(8,24,3,3) >= 97
+111111111111100000000000
+111111000000011111110000
+110000111100011100001110
+110000000011100011111110
+001100110011010011001101
+000011101010111010100011
+001100001100101100111101
+000010010101110101010011
+
+exit 0
+$ orderly 24 9 109 24,48,50,56,68,77,87,97,109 -x
+N=24 F=9 T=109 Z=24,48,50,56,68,77,87,97,109
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 0  cand 12  nauty 0
+level  2: nodes 0  cand 0  nauty 0
+level  3: nodes 0  cand 0  nauty 0
+level  4: nodes 0  cand 0  nauty 0
+level  5: nodes 0  cand 0  nauty 0
+level  6: nodes 0  cand 0  nauty 0
+level  7: nodes 0  cand 0  nauty 0
+level  8: nodes 0  cand 0  nauty 0
+level  9: nodes 0  cand 0  nauty 0
+final (>= T=109): 0 raw (modo prova)
+time 0.0s
+exit 0
+$ orderly 24 9 108 24,48,50,56,68,77,87,97,108 -x
+N=24 F=9 T=108 Z=24,48,50,56,68,77,87,97,108
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 13  cand 13  nauty 0
+level  2: nodes 470  cand 470  nauty 182
+level  3: nodes 11299  cand 15536  nauty 5147
+level  4: nodes 122999  cand 268020  nauty 71441
+level  5: nodes 822931  cand 3056277  nauty 756209
+level  6: nodes 2489277  cand 13310802  nauty 2986966
+level  7: nodes 88353  cand 618537  nauty 165710
+level  8: nodes 96  cand 295  nauty 152
+level  9: nodes 0  cand 0  nauty 0
+final (>= T=108): 0 raw (modo prova)
+time 129.8s
+exit 0
+$ orderly 24 9 107 24,48,50,56,68,77,87,97,107 -x
+N=24 F=9 T=107 Z=24,48,50,56,68,77,87,97,107
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 13  cand 13  nauty 0
+level  2: nodes 476  cand 476  nauty 182
+level  3: nodes 12302  cand 16829  nauty 5539
+level  4: nodes 165283  cand 323363  nauty 80778
+level  5: nodes 1383607  cand 3940116  nauty 1004643
+level  6: nodes 6583494  cand 21149959  nauty 5188871
+level  7: nodes 354977  cand 1201427  nauty 453779
+level  8: nodes 2211  cand 4809  nauty 1735
+level  9: nodes 0  cand 0  nauty 0
+final (>= T=107): 0 raw (modo prova)
+time 256.3s
+exit 0
+$ orderly 24 9 106 24,48,50,56,68,77,87,97,106 -x
+N=24 F=9 T=106 Z=24,48,50,56,68,77,87,97,106
+FOUND
+# Z(9,24,3,3) >= 106
+111111111111100000000000
+111111000000011111110000
+110000111000011100001111
+101000100111010011101100
+010100010110101011011010
+000011100100101010100111
+001010010001100110011101
+000110001101010000111011
+000001001011100101110110
+
+exit 0
+$ orderly 24 10 117 24,48,50,56,68,77,87,97,106,117 -x
+N=24 F=10 T=117 Z=24,48,50,56,68,77,87,97,106,117
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 13  cand 13  nauty 0
+level  2: nodes 483  cand 483  nauty 182
+level  3: nodes 13439  cand 18060  nauty 5621
+level  4: nodes 245171  cand 433329  nauty 99945
+level  5: nodes 3432297  cand 7458497  nauty 1876966
+level  6: nodes 46855204  cand 107666732  nauty 26039003
+level  7: nodes 25218035  cand 65091827  nauty 24424999
+level  8: nodes 463197  cand 1330831  nauty 689969
+level  9: nodes 9  cand 30  nauty 21
+level 10: nodes 0  cand 0  nauty 0
+final (>= T=117): 0 raw (modo prova)
+time 2504.8s
+exit 0
+$ orderly 24 10 116 24,48,50,56,68,77,87,97,106,116 -x
+N=24 F=10 T=116 Z=24,48,50,56,68,77,87,97,106,116
+FOUND
+# Z(10,24,3,3) >= 116
+111111111111000000000000
+111110000000111111100000
+100001111000111100011100
+011001100110100011011010
+010100010101011010110110
+000011001011010101101110
+101000010011000110111001
+100100001110100001110101
+100010100101001011001101
+001100101001001101010011
+
+exit 0

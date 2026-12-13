@@ -4,7 +4,8 @@
 //!     Active open targets: 32x32 (189 <= z <= 190), 43x43 (290 <= z <= 294), 25..30, 33..42.
 //!   - `z23`: K_{2,3}-free m x n binary matrices (OEIS A006613).
 //!   - `z33`: K_{3,3}-free m x n binary matrices (OEIS A001198)
-//!     Brand-new open frontier (Nov 28, 2026): 23x24 (230 <= z <= 233), 24x24 (240 <= z <= 243), 25x25+.
+//!     Frontier (updated 13 Dec 2026): 23x24 and 24x24 are settled, z = 230 and 240 (J. Davies,
+//!     Dec 2026); 25x25 and beyond are open.
 //!
 //! Uses exact O(col_deg) bitwise updates for z22/z23 and L1-register O(d^2) bitwise updates for z33,
 //! paired with our 11:10 dense-rewiring ratio, periodic greedy max-clash repair + refill,
@@ -194,8 +195,8 @@ fn ref_z33(m: usize, n: usize) -> &'static str {
         (21, 21) => "Exact (Nov 2026): z(21,21;3,3) = 193",
         (22, 22) => "Exact (Nov 2026): z(22,22;3,3) = 210",
         (23, 23) => "Exact (Nov 2026): z(23,23;3,3) = 225",
-        (23, 24) | (24, 23) => "OPEN: 230 <= z(23,24;3,3) <= 233 (upper bound: Albayrak, Zenodo 24734930, 2 Dec 2026; hit 231+ -> new lower bound)",
-        (24, 24) => "OPEN: 240 <= z(24,24;3,3) <= 243 (Davies, Hexagon 2611.01224, Nov 2026; hit 241+ -> new lower bound)",
+        (23, 24) | (24, 23) => "Exact (Dec 2026): z(23,24;3,3) = 230 (J. Davies, github.com/jasondavies/zarankiewicz-numbers)",
+        (24, 24) => "Exact (Dec 2026): z(24,24;3,3) = 240 (J. Davies, github.com/jasondavies/zarankiewicz-numbers)",
         (25, 25) => "OPEN (Nov 28, 2026): z(25,25;3,3) frontier",
         _ => "OEIS A001198 Zarankiewicz z(m,n;3,3)",
     }

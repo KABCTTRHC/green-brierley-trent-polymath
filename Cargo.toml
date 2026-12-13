@@ -33,6 +33,10 @@ path = "src/bin/frontier_metrology.rs"
 name = "verify_bs_turyn_frontier"
 path = "src/bin/verify_bs_turyn_frontier.rs"
 
+[[bin]]
+name = "z33_exhaust"
+path = "src/bin/z33_exhaust.rs"
+
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 rayon = "1"

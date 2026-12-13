@@ -1,0 +1,18 @@
+N=19 F=13 T=121 Z=19,38,40,46,57,64,72,81,89,98,106,114,999
+split level 4: worker 77 of 240
+level  0: nodes 1  cand 0  nauty 0
+level  1: nodes 10  cand 10  nauty 0
+level  2: nodes 248  cand 248  nauty 110
+level  3: nodes 4149  cand 5635  nauty 2258
+level  4: nodes 82579  cand 142077  nauty 28219
+level  5: nodes 14078  cand 30579  nauty 7084
+level  6: nodes 732254  cand 2135011  nauty 507648
+level  7: nodes 13414235  cand 49259008  nauty 13874799
+level  8: nodes 47803958  cand 212009400  nauty 65958710
+level  9: nodes 13532346  cand 71087007  nauty 21999390
+level 10: nodes 107646  cand 660561  nauty 211767
+level 11: nodes 11  cand 65  nauty 33
+level 12: nodes 1  cand 1  nauty 0
+level 13: nodes 0  cand 0  nauty 0
+final (>= T=121): 0 raw (modo prova)
+time 1401.3s

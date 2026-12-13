@@ -1,0 +1,17 @@
+z33_exhaust R=13 C=19 T=121 Z=19,38,40,46,57,64,72,81,89,98,106,114
+split level 4: chunk 205 of 240
+level  1: nodes 10  cand 10  canon 10
+level  2: nodes 248  cand 248  canon 253
+level  3: nodes 4149  cand 5635  canon 3872
+level  4: nodes 82579  cand 142077  canon 11413
+level  5: nodes 15007  cand 32197  canon 16723
+level  6: nodes 1007301  cand 2802341  canon 1202511
+level  7: nodes 25688147  cand 93268918  canon 31256267
+level  8: nodes 92263240  cand 417099633  canon 80286772
+level  9: nodes 17809450  cand 98722225  canon 12992565
+level 10: nodes 93644  cand 622193  canon 87054
+level 11: nodes 44  cand 328  canon 46
+level 12: nodes 1  cand 4  canon 2
+level 13: nodes 0  cand 0  canon 0
+final (>= T=121): 0
+time 889.435s

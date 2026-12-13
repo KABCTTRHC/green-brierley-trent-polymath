@@ -1,0 +1,103 @@
+chain_N19.log 3x19 T=57: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=56: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=55: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=54: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=53: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=52: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=51: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=50: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=49: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=48: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=47: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=46: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=45: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=44: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=43: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=42: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 3x19 T=41: same
+  theirs [0, 0, 0]
+  ours   [0, 0, 0]
+chain_N19.log 4x19 T=53: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=52: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=51: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=50: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=49: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=48: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 4x19 T=47: same
+  theirs [0, 0, 0, 0]
+  ours   [0, 0, 0, 0]
+chain_N19.log 6x19 T=68: same
+  theirs [0, 0, 0, 0, 0, 0]
+  ours   [0, 0, 0, 0, 0, 0]
+chain_N19.log 6x19 T=67: same
+  theirs [0, 0, 0, 0, 0, 0]
+  ours   [0, 0, 0, 0, 0, 0]
+chain_N19.log 6x19 T=66: same
+  theirs [0, 0, 0, 0, 0, 0]
+  ours   [0, 0, 0, 0, 0, 0]
+chain_N19.log 6x19 T=65: same
+  theirs [0, 0, 0, 0, 0, 0]
+  ours   [0, 0, 0, 0, 0, 0]
+chain_N19.log 7x19 T=74: same
+  theirs [9, 186, 1110, 1275, 1167, 2, 0]
+  ours   [9, 186, 1110, 1275, 1167, 2, 0]
+chain_N19.log 7x19 T=73: same
+  theirs [9, 194, 1509, 3170, 5226, 94, 0]
+  ours   [9, 194, 1509, 3170, 5226, 94, 0]
+chain_N19.log 8x19 T=82: same
+  theirs [9, 201, 1595, 5869, 15457, 2678, 3, 0]
+  ours   [9, 201, 1595, 5869, 15457, 2678, 3, 0]
+chain_N19.log 9x19 T=91: same
+  theirs [9, 210, 1755, 8298, 32281, 21377, 133, 1, 0]
+  ours   [9, 210, 1755, 8298, 32281, 21377, 133, 1, 0]
+chain_N19.log 9x19 T=90: same
+  theirs [10, 223, 2155, 10157, 47454, 64460, 2607, 16, 0]
+  ours   [10, 223, 2155, 10157, 47454, 64460, 2607, 16, 0]
+chain_N19.log 11x19 T=107: same
+  theirs [10, 226, 2398, 12013, 63593, 94982, 4727, 89, 1, 1, 0]
+  ours   [10, 226, 2398, 12013, 63593, 94982, 4727, 89, 1, 1, 0]
+34/34 proof runs give the same node count at every level

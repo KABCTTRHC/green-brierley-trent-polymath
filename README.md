@@ -35,11 +35,13 @@ Do not trust the solver—verify every witness directly using the standalone Pyt
 # Run built-in positive and counter-example self-tests
 python3 scripts/check.py selftest
 
-# Verify all four K_{3,3}-free witnesses
+# Verify the K_{3,3}-free witnesses (the last two added in v1.1.0)
 python3 scripts/check.py z33 witnesses/z33/bsg_z33_15x22_ones150.txt
 python3 scripts/check.py z33 witnesses/z33/bsg_z33_15x23_ones155.txt
 python3 scripts/check.py z33 witnesses/z33/bsg_z33_16x22_ones157.txt
 python3 scripts/check.py z33 witnesses/z33/bsg_z33_16x23_ones163.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_13x19_ones120.txt
+python3 scripts/check.py z33 witnesses/z33/bsg_z33_17x19_ones150.txt
 ```
 
 Exit code `0` confirms the exact matrix dimensions, total $1$s count, zero $K_{3,3}$ submatrices, and SHA-256 digest.
@@ -87,7 +89,31 @@ The console captures in `outputs/` are UTF-16LE, as written by PowerShell. To re
 
 ## Literature update (9 December 2026)
 
-Two frontier notes in `zarankiewicz_hunter` are now out of date, because J. Davies has settled both cells. His repository, [jasondavies/zarankiewicz-numbers](https://github.com/jasondavies/zarankiewicz-numbers), gives $z(24,24;3,3) = 240$ (2 December 2026) and $z(23,24;3,3) = 230$ (3 December 2026), each with a witness and replayable exhaustive proofs. Both witnesses pass `scripts/check.py`. The exclusions are his, and we have not replayed them. The notes in the code still give the older ranges.
+Two frontier notes in `zarankiewicz_hunter` are now out of date, because J. Davies has settled both cells. His repository, [jasondavies/zarankiewicz-numbers](https://github.com/jasondavies/zarankiewicz-numbers), gives $z(24,24;3,3) = 240$ (2 December 2026) and $z(23,24;3,3) = 230$ (3 December 2026), each with a witness and replayable exhaustive proofs. Both witnesses pass `scripts/check.py`. The exclusions are his, and we have not replayed them. The notes in the code still give the older ranges. *(Updated in v1.1.0: the notes now give his exact values.)*
+
+---
+
+## Version 1.1.0: independent confirmations and a commitment (13 December 2026)
+
+**Four values that others published first, confirmed independently.** None of them is new. What this version adds is evidence that anyone can replay. The details, credits and commands are in [`confirmations/README.md`](confirmations/README.md).
+
+| Value | Published first | Our evidence |
+| :--- | :--- | :--- |
+| $z(8,24;3,3) = 97$ and $z(9,24;3,3) = 106$ | A. Dunbar's ledger (proofs not public); lower bounds B. Borsik (2025) | exhaustive search with J. Amaro's `orderly` program and with our `z33_exhaust`, equal node counts at every level |
+| $z(13,19;3,3) = 120$ | O. Fedorenko (Zenodo 23637633); S. Iordanis (Zenodo 24514126) | the same two programs, 240 chunks each, no SAT solver or linear programming; a 120-one witness |
+| $z(17,19;3,3) = 150$ | A. Dunbar's ledger, with a witness | our 150-one witness (seed 2017049 reproduces it); the upper bound follows from J. Davies's $z(17,18;3,3) = 143$ |
+
+**The engine.** [`src/bin/z33_exhaust.rs`](src/bin/z33_exhaust.rs) decides whether an $R \times C$ grid with $T$ or more ones and no $3 \times 3$ block of ones exists. It uses canonical augmentation with its own canonical form (no nauty), integers only, and shares no code with Amaro's program. [`scripts/compare_engines.py`](scripts/compare_engines.py) compares the two programs level by level.
+
+```bash
+cargo run --release --bin z33_exhaust -- selftest
+python3 scripts/compare_engines.py pair confirmations/z13x19_T121/orderly confirmations/z13x19_T121/exhaust
+python3 scripts/compare_engines.py chain confirmations/column24/chain_N24.log --rows 3,4,5,6,7,8,9 --threads 4
+```
+
+**A commitment.** [`COMMITMENT.md`](COMMITMENT.md) gives the SHA-256 of two manifests of unpublished material. The first covers upper bounds for $z(m,n;3,3)$ with 13 to 18 rows (statements, certificates, checkers and logs), to be released after outside review. The second covers the integer-refereed results of one run on IBM quantum hardware. When a manifest and its files are released, anyone can check that they are what was committed to on this date.
+
+**Also.** The hunter's frontier notes now give J. Davies's exact values $z(23,24;3,3) = 230$ and $z(24,24;3,3) = 240$, where they gave A. Albayrak's ceiling of 233 and the range 240 to 243; search trajectories are unchanged. `CITATION.cff` now says `type: dataset`, as the Zenodo record does, and `.zenodo.json` carries the record's description. The references below are brought up to date.
 
 ---
 
@@ -100,6 +126,10 @@ Two frontier notes in `zarankiewicz_hunter` are now out of date, because J. Davi
 5. B. Borsik, BSc thesis, Budapest University of Technology and Economics (2025); matrices at [github.com/balazsborsik/Zarankiewicz](https://github.com/balazsborsik/Zarankiewicz): lower bounds `150` ($15\times 22$), `156` ($15\times 23$), `158` ($16\times 22$), `163` ($16\times 23$), `168` ($16\times 24$) and `171` ($17\times 23$), in `output/K33/current_results.txt` (last changed 23 December 2025).
 6. OEIS Foundation Inc., Sequences [A001198](https://oeis.org/A001198), [A072567](https://oeis.org/A072567), and [A006855](https://oeis.org/A006855).
 7. O. Fedorenko, *"The Zarankiewicz number $z(13, 19; 3, 3)$ equals 120: a certified proof"*, Zenodo, [doi:10.5281/zenodo.23637633](https://doi.org/10.5281/zenodo.23637633) (25 October 2026), with witnesses for 13 to 16 rows by 18 to 23 columns.
+8. S. Iordanis, Zenodo [24514126](https://doi.org/10.5281/zenodo.24514126) (24 November 2026), [24975650](https://doi.org/10.5281/zenodo.24975650) (8 December 2026) and [25012034](https://doi.org/10.5281/zenodo.25012034) (9 December 2026), whose titles state $z(13,19;3,3) = 120$, $z(14,19;3,3) = 128$, $z(15,19;3,3) = 136$ and $z(15,20;3,3) \le 142$.
+9. A. Dunbar, a ledger of Zarankiewicz values with witnesses, [github.com/iscottyd/zarankiewicz](https://github.com/iscottyd/zarankiewicz) (snapshots of November and December 2026): the first to state $z(8,24;3,3) = 97$, $z(9,24;3,3) = 106$ and $z(17,19;3,3) = 150$.
+10. C. D. Montilva Guillen, *"Self-Contained Lean 4 Kernel-Certified Upper and Lower Bounds for Zarankiewicz Numbers $z(m, n; 3, 3)$"*, Zenodo, [doi:10.5281/zenodo.24692101](https://doi.org/10.5281/zenodo.24692101) (30 November 2026).
+11. A. Albayrak, *"An independent exclusion of weight 234 on 23 x 24: the Zarankiewicz bound $z(23,24;3,3) \le 233$"*, Zenodo [24734930](https://doi.org/10.5281/zenodo.24734930) (2 December 2026); superseded by Davies's exact value (reference 4).
 
 ---
 
@@ -113,16 +143,23 @@ Two frontier notes in `zarankiewicz_hunter` are now out of date, because J. Davi
 green-brierley-trent-polymath/
 ├── Cargo.toml
 ├── CITATION.cff
+├── COMMITMENT.md                         # v1.1.0: SHA-256 commitments
 ├── LICENSE
 ├── README.md
 ├── clippy.toml
+├── .zenodo.json                          # the Zenodo record's metadata
+├── confirmations/                        # v1.1.0: replayable logs, see its README
+│   ├── column24/                         # z(8,24) = 97 and z(9,24) = 106
+│   └── z13x19_T121/                      # z(13,19) <= 120, two programs, 240 chunks each
 ├── scripts/
 │   ├── check.py                          # zero-dependency witness checker
+│   ├── compare_engines.py                # our exhaustive search against Amaro's, level by level
 │   ├── cross_verify_bs_turyn_frontier.py
 │   └── cross_verify_qlp_frontier.py
 ├── src/
 │   └── bin/
 │       ├── zarankiewicz_hunter.rs
+│       ├── z33_exhaust.rs                # exhaustive search, our own canonical form
 │       ├── frontier_metrology.rs
 │       ├── qlp_frontier.rs
 │       ├── qlp_frontier_v2.rs
@@ -134,10 +171,12 @@ green-brierley-trent-polymath/
 │   └── z33_adjacent/                     # 16x24 and 17x23
 └── witnesses/
     └── z33/
+        ├── bsg_z33_13x19_ones120.txt
         ├── bsg_z33_15x22_ones150.txt
         ├── bsg_z33_15x23_ones155.txt
         ├── bsg_z33_16x22_ones157.txt
-        └── bsg_z33_16x23_ones163.txt
+        ├── bsg_z33_16x23_ones163.txt
+        └── bsg_z33_17x19_ones150.txt
 ```
 
 ## License
